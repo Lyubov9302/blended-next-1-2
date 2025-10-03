@@ -1,21 +1,7 @@
-import PostList from "@/components/PostList/PostList";
-import { fetchPosts } from "@/lib/api";
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from "@tanstack/react-query";
+import { redirect } from "next/navigation";
 
-export default async function PostsPage() {
-  const queryClient = new QueryClient();
+const Notes = async () => {
+  redirect("/notes/filter/all");
+};
 
-  await queryClient.prefetchQuery({
-    queryKey: ["posts", "", 1],
-    queryFn: () => fetchPosts("", 1),
-  });
-  return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <PostList />
-    </HydrationBoundary>
-  );
-}
+export default Notes;
